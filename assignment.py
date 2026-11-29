@@ -58,5 +58,17 @@ def ShowQueue():
 
 # Exercise 5
 def Canteen(Commands):
-    # Write your code here
+    global Queue, HeadPointer, TailPointer
+    HeadPointer=0
+    TailPointer=-1
+    Served=[]
+    for Command in Commands:
+        if Command=="serve":
+            Name=Dequeue()
+            if Name!=-1:
+                Served.append(Name)
+        else:
+            Parts=Command.split(" ")
+            Enqueue(Parts[1])
+    return Served
     pass
